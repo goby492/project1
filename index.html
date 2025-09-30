@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Simple Calculator</title>
+  <style>
+    body {font-family: Arial, sans-serif; display:flex; justify-content:center; align-items:center; height:100vh; background:#f5f5f5;}
+    .calculator {background:#fff; padding:20px; border-radius:10px; box-shadow:0 4px 12px rgba(0,0,0,0.15); width:260px;}
+    #display {width:100%; height:50px; font-size:20px; margin-bottom:10px; text-align:right; padding:5px;}
+    .buttons {display:grid; grid-template-columns: repeat(4, 1fr); gap:10px;}
+    button {padding:15px; font-size:18px; border:none; border-radius:6px; background:#e0e0e0; cursor:pointer;}
+    button:hover {background:#d5d5d5;}
+    .op {background:#4f46e5; color:#fff;}
+    .op:hover {background:#4338ca;}
+    .equal {grid-column: span 2; background:#22c55e; color:#fff;}
+    .equal:hover {background:#16a34a;}
+    .clear {background:#ef4444; color:#fff;}
+    .clear:hover {background:#dc2626;}
+    .back {background:#f59e0b; color:#fff;}
+    .back:hover {background:#d97706;}
+  </style>
+</head>
+<body>
+  <div class="calculator">
+    <input type="text" id="display" readonly value="0">
+    <div class="buttons">
+      <button onclick="append('7')">7</button>
+      <button onclick="append('8')">8</button>
+      <button onclick="append('9')">9</button>
+      <button class="op" onclick="append('/')">÷</button>
+
+      <button onclick="append('4')">4</button>
+      <button onclick="append('5')">5</button>
+      <button onclick="append('6')">6</button>
+      <button class="op" onclick="append('*')">×</button>
+
+      <button onclick="append('1')">1</button>
+      <button onclick="append('2')">2</button>
+      <button onclick="append('3')">3</button>
+      <button class="op" onclick="append('-')">−</button>
+
+      <button onclick="append('0')">0</button>
+      <button onclick="append('.')">.</button>
+      <button class="op" onclick="append('+')">+</button>
+      <button class="clear" onclick="clearDisplay()">C</button>
+
+      <button class="back" onclick="backspace()">⌫</button>
+      <button class="equal" onclick="calculate()">=</button>
+    </div>
+  </div>
+
+  <script>
+    const display = document.getElementById('display');
+
+    function append(value){
+      if(display.value === "0" || display.value === "Error"){ display.value = value; }
+      else { display.value += value; }
+    }
+
+    function clearDisplay(){
+      display.value = "0";
+    }
+
+    function backspace(){
+      if(display.value.length > 1 && display.value !== "Error"){
+        display.value = display.value.slice(0, -1);
+      } else {
+        display.value = "0";
+      }
+    }
+
+    function calculate(){
+      try {
+        display.value = eval(display.value);
+      } catch (e) {
+        display.value = "Error";
+      }
+    }
+
+    // Keyboard support
+    window.addEventListener('keydown', function(e){
+      if ((e.key >= '0' && e.key <= '9') || e.key === '.' || ['+','-','*','/'].includes(e.key)){
+        append(e.key);
+      } else if (e.key === 'Enter' || e.key === '='){
+        e.preventDefault();
+        calculate();
+      } else if (e.key === 'Backspace'){
+        e.preventDefault();
+        backspace();
+      } else if (e.key.toLowerCase() === 'c' || e.key === 'Escape'){
+        clearDisplay();
+      }
+    });
+  </script>
+</body>
+</html>
